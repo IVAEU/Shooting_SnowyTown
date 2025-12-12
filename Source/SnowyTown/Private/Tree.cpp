@@ -58,9 +58,10 @@ void ATree::OnComponentHit(
 		CurrentHealth--;
 		if (CurrentHealth <= 0)
 		{
+			Destroy();
 			UKismetSystemLibrary::QuitGame(GetWorld(), nullptr, EQuitPreference::Quit, false);
 		}
+		bullet->Destroy();
 	}
-	Destroy();
 }
-
+ 

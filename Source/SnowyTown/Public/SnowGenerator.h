@@ -41,4 +41,5 @@ public:
 	float SpawnDepth = 1000;
 
 	APawn* PlayerPawn;
+	bool bIsRandomSpawned = false;
 };

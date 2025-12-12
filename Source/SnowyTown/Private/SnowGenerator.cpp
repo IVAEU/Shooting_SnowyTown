@@ -32,9 +32,11 @@ void ASnowGenerator::Tick(float DeltaTime)
 		SnowInterval -= 0.1f;
 		if (SnowInterval < 0.5f) SnowInterval = 0.5f;
 		SpawnSnow();
+		bIsRandomSpawned = false;
 	}
-	else if (CurrentTime >= SnowInterval / 2.0f)
+	else if (CurrentTime >= SnowInterval / 2.0f && !bIsRandomSpawned)
 	{
+		bIsRandomSpawned = true;
 		SpawnSnow(SpawnWidth, SpawnDepth);
 	}
 }
